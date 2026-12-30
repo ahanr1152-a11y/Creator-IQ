@@ -1,0 +1,5 @@
+# Model evaluation protocol
+
+`python -m ml.train <csv>` sorts historical examples chronologically, builds per-creator rolling features from prior posts, then uses 60% train, 20% calibration, and 20% later test partitions. RandomForestRegressor performance is evaluated on the final block with MAE, RMSE, nonzero-safe MAPE and recent-average baseline MAE. A 90% split-conformal absolute-residual band is calibrated on the middle block; its empirical coverage is reported on the later test block. Results are written only after a real training run to `models/influencer.metrics.json`.
+
+LLM baseline is not included: Gemini integration currently parses campaign intent only, and no validated reproducible outcome prompt/baseline protocol exists. Recommended-creator versus most-followed under equal prices is not yet implemented; no causal uplift claim is made. Those hackathon checks remain open until a backtest protocol and appropriate real data are supplied. Small datasets, creator/topic shifts and coarse follower snapshots can make results unreliable.
