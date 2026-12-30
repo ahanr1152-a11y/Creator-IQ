@@ -42,7 +42,9 @@ def creator_info(s,c,category):
     return {"id":c.id,"category":c.category,"followers":c.followers,"price_inr":c.price_inr,"simulated_price":c.simulated_price,"historical_avg_views":avg,"predicted_views":forecast,"lower":lower,"upper":upper,"engagement_rate":engagement,"suitability":a["brand_suitability"],"warnings":a["warnings"],"reliability":a["reliability"],"data_label":"Demo data" if c.id.startswith("demo-") else "Imported data","forecast_label":label,"predicted_engagement":(forecast or avg or 0)*engagement}
 
 def public_snapshot_rows():
-    path=Path(__file__).resolve().parents[1]/"data"/"processed"/"creator_engagement_snapshot.csv"
+    here=Path(__file__).resolve().parent
+    candidates=(here/"data"/"processed"/"creator_engagement_snapshot.csv",here.parent/"data"/"processed"/"creator_engagement_snapshot.csv")
+    path=next((candidate for candidate in candidates if candidate.exists()),candidates[0])
     if not path.exists(): return []
     import csv
     with path.open(encoding="utf-8",newline="") as f: rows=list(csv.DictReader(f))
